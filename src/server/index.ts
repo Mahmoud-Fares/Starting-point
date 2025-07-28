@@ -1,4 +1,5 @@
 import { createExpressMiddleware } from '@trpc/server/adapters/express';
+import { toNodeHandler } from 'better-auth/node';
 import cors from 'cors';
 import dotenv from 'dotenv';
 import express from 'express';
@@ -6,6 +7,7 @@ import express from 'express';
 import { appRouter } from '@/server/routers';
 
 import { env } from '@/shared/env';
+import { auth } from '@/shared/lib/auth';
 import { connectDB } from '@/shared/lib/db';
 
 dotenv.config();
@@ -20,6 +22,7 @@ app.use(
    })
 );
 
+app.all('/api/auth/{*any}', toNodeHandler(auth));
 app.use(express.json());
 
 connectDB();
