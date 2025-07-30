@@ -29,12 +29,7 @@
 
       {
          "name": "Shared",
-         "pattern": [
-            "src/shared/components/**",
-            "src/shared/hooks/**",
-            "src/shared/lib/**",
-            "src/shared/types/**"
-         ],
+         "pattern": ["src/shared/*", "src/shared/**"],
          "allowImportsFrom": ["{sharedImports}", "src/server/**"],
          "errorMessage": "🔥 Shared folders can't import items from the `features` or `app` folders. 🔥"
       },
@@ -48,12 +43,7 @@
       }
    ],
    "reusableImportPatterns": {
-      "sharedImports": [
-         "src/shared/components/**",
-         "src/shared/hooks/**",
-         "src/shared/lib/**",
-         "src/shared/types/**"
-      ],
+      "sharedImports": ["src/shared/*", "src/shared/**"],
       "featurePublicApis": ["src/features/*/index.ts"]
    }
 }

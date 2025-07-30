@@ -6,6 +6,9 @@
    "importOrder": [
       "^(react|next?/?([a-zA-Z/]*))$",
       "<THIRD_PARTY_MODULES>",
+      "^@/server/(.*)$",
+      "^@/shared/(.*)$",
+      "^@/features/(.*)$",
       "^@/(.*)$",
       "^[./]"
    ],
