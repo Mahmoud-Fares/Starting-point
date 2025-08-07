@@ -4,9 +4,9 @@ import cors from 'cors';
 import dotenv from 'dotenv';
 import express from 'express';
 
+import { env } from '@/server/env';
 import { appRouter } from '@/server/routers';
 
-import { env } from '@/shared/env';
 import { auth } from '@/shared/lib/auth';
 import { connectDB } from '@/shared/lib/db';
 

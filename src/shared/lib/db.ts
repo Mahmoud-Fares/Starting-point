@@ -1,7 +1,7 @@
 import { MongoClient } from 'mongodb';
 import mongoose from 'mongoose';
 
-import { env } from '@/shared/env';
+import { env } from '@/server/env';
 
 const options = {
    maxPoolSize: 10,

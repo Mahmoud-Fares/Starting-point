@@ -4,6 +4,8 @@ import { authClient } from '@/shared/lib/auth-client';
 
 import { LoginPayload, RegisterPayload } from '@/features/auth/types';
 
+import { env } from '@/env';
+
 export const useLogin = () => {
    const [isPending, setIsPending] = useState<boolean>(false);
 
@@ -54,9 +56,9 @@ export const useGoogleLogin = () => {
          {
             provider: 'google',
 
-            callbackURL: 'http://localhost:7000/dashboard',
-            errorCallbackURL: 'http://localhost:7000/login',
-            newUserCallbackURL: 'http://localhost:7000/welcome',
+            callbackURL: env.VITE_CALLBACK_URL,
+            errorCallbackURL: env.VITE_ERROR_CALLBACK_URL,
+            newUserCallbackURL: env.VITE_NEW_USER_CALLBACK_URL,
          },
          {
             onRequest: (ctx) => {

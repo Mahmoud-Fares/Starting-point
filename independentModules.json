@@ -43,7 +43,7 @@
       }
    ],
    "reusableImportPatterns": {
-      "sharedImports": ["src/shared/*", "src/shared/**"],
+      "sharedImports": ["src/shared/*", "src/shared/**", "src/env.ts"],
       "featurePublicApis": ["src/features/*/index.ts"]
    }
 }
