@@ -46,6 +46,46 @@ export const useLogin = () => {
    };
 };
 
+export const useGoogleLogin = () => {
+   const [isPending, setIsPending] = useState<boolean>(false);
+
+   const login = async () => {
+      const res = await authClient.signIn.social(
+         {
+            provider: 'google',
+
+            callbackURL: 'http://localhost:7000/dashboard',
+            errorCallbackURL: 'http://localhost:7000/login',
+            newUserCallbackURL: 'http://localhost:7000/welcome',
+         },
+         {
+            onRequest: (ctx) => {
+               setIsPending(true);
+               console.log('onRequest', ctx);
+            },
+            onSuccess: (ctx) => {
+               setIsPending(false);
+               console.log('onSuccess', ctx);
+            },
+            onError: (ctx) => {
+               setIsPending(false);
+               alert(ctx.error.message);
+            },
+         }
+      );
+
+      console.log('res', res);
+      console.log('res.data', res.data);
+
+      return res;
+   };
+
+   return {
+      login,
+      isPending,
+   };
+};
+
 export const useRegister = () => {
    const [isPending, setIsPending] = useState<boolean>(false);
 

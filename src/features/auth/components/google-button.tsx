@@ -1,24 +1,24 @@
 import { Button } from '@/shared/components/ui/button';
 import { cn } from '@/shared/lib/utils';
 
+import { useGoogleLogin } from '@/features/auth/hooks';
+
 type GoogleButtonProps = {
    className?: string;
 };
 
 export const GoogleButton = ({ className }: GoogleButtonProps) => {
+   const { login, isPending } = useGoogleLogin();
    return (
       <Button
          type='button'
          variant='outline'
          className={cn('flex w-full items-center gap-2 capitalize', className)}
-         onClick={() => {
-            const baseUrl = window.location.origin;
-
-            window.location.href = `http://127.0.0.1:8000/api/auth/google?base_url=${encodeURIComponent(baseUrl)}`;
-         }}
+         onClick={login}
+         disabled={isPending}
       >
          <GoogleIcon />
-         continue with Google
+         {isPending ? 'Logging in...' : 'Continue with Google'}
       </Button>
    );
 };
