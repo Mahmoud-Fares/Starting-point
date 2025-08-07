@@ -10,7 +10,7 @@ export default function MainLayout({ children }: Props) {
          <ScrollRestoration />
 
          <div className='flex min-h-screen flex-col'>
-            <div className='flex flex-1'>
+            <div className='flex flex-1 justify-center'>
                <main>{children ?? <Outlet />}</main>
             </div>
          </div>

@@ -12,6 +12,7 @@ const Login = lazy(() => import('@/app/pages/login'));
 const SignUp = lazy(() => import('@/app/pages/signup'));
 
 const Home = lazy(() => import('@/app/pages/home'));
+const Welcome = lazy(() => import('@/app/pages/welcome'));
 
 const NotFound = lazy(() => import('@/app/pages/not-found'));
 
@@ -31,7 +32,10 @@ export const router = createBrowserRouter([
       path: '/',
       element: <ProtectedLayout />,
       errorElement: <ErrorBoundary />,
-      children: [{ path: '/dashboard', element: <Home /> }],
+      children: [
+         { path: '/dashboard', element: <Home /> },
+         { path: 'welcome', element: <Welcome /> },
+      ],
    },
 
    // Auth routes group
