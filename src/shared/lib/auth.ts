@@ -3,11 +3,9 @@ import { mongodbAdapter } from 'better-auth/adapters/mongodb';
 
 import { env } from '@/server/env';
 
-import { db } from '@/shared/lib/db';
-
 export const auth = betterAuth({
    trustedOrigins: ['http://localhost:7000'],
-   database: mongodbAdapter(db),
+   database: mongodbAdapter(db), // will be fixed later
    emailAndPassword: {
       enabled: true,
    },

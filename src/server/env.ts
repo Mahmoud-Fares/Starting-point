@@ -4,8 +4,7 @@ import { z } from 'zod';
 dotenv.config();
 
 const envServer = z.object({
-   MONGODB_URI: z.string(),
-   PORT: z.string(),
+   PORT: z.coerce.number().default(5000),
 
    JWT_SECRET: z.string(),
    BETTER_AUTH_SECRET: z.string(),

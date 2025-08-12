@@ -1,16 +1,9 @@
 import { createExpressMiddleware } from '@trpc/server/adapters/express';
-import { toNodeHandler } from 'better-auth/node';
 import cors from 'cors';
-import dotenv from 'dotenv';
 import express from 'express';
 
 import { env } from '@/server/env';
 import { appRouter } from '@/server/routers';
-
-import { auth } from '@/shared/lib/auth';
-import { connectDB } from '@/shared/lib/db';
-
-dotenv.config();
 
 const app = express();
 const PORT = env.PORT;
@@ -22,10 +15,8 @@ app.use(
    })
 );
 
-app.all('/api/auth/{*any}', toNodeHandler(auth));
+// app.all('/api/auth/{*any}', toNodeHandler(auth));
 app.use(express.json());
-
-connectDB();
 
 app.use(
    '/trpc',
@@ -35,5 +26,5 @@ app.use(
 );
 
 app.listen(PORT, () => {
-   console.log(`Server listening on port ${PORT}`);
+   console.log(`Server running on http://localhost:${PORT} 🚀`);
 });
