@@ -28,3 +28,5 @@ dist-ssr
 
 # npm config vm fix (for my sandbox)
 .npmrc
+
+db-data

@@ -8,8 +8,8 @@ import { SignedIn, SignedOut } from '@/features/auth';
 import { useAuth } from '@/features/auth/hooks/use-auth';
 
 async function getGreeting() {
-   const greetingResult = await api.greeting.query('John');
-   console.log('greetingResult', greetingResult);
+   const users = await api.getUsers.query();
+   console.log('users', users);
 }
 
 export default function Home() {
