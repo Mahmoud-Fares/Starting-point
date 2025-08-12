@@ -4,7 +4,7 @@ import db, { DB, connection } from '@/server/db';
 import * as schema from '@/server/db/schema';
 import { env } from '@/server/env';
 
-import * as seeds from './seeds';
+// import * as seeds from './seeds';
 
 if (!env.DB_SEEDING) {
    throw new Error('You must set DB_SEEDING to "true" when running seeds');
@@ -21,6 +21,6 @@ for (const table of [schema.user]) {
    await resetTable(db, table);
 }
 
-await seeds.user(db);
+// await seeds.user(db);
 
 await connection.end();

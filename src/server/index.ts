@@ -1,9 +1,12 @@
 import { createExpressMiddleware } from '@trpc/server/adapters/express';
+import { toNodeHandler } from 'better-auth/node';
 import cors from 'cors';
 import express from 'express';
 
 import { env } from '@/server/env';
 import { appRouter } from '@/server/routers';
+
+import { auth } from '@/shared/lib/auth';
 
 const app = express();
 const PORT = env.PORT;
@@ -15,7 +18,7 @@ app.use(
    })
 );
 
-// app.all('/api/auth/{*any}', toNodeHandler(auth));
+app.all('/api/auth/{*any}', toNodeHandler(auth));
 app.use(express.json());
 
 app.use(
