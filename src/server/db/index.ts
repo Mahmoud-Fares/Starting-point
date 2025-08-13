@@ -12,6 +12,7 @@ export const connection = postgres(env.DATABASE_URL, {
 export const db = drizzle(connection, {
    schema,
    logger: true,
+   casing: 'snake_case',
 });
 
 export type DB = typeof db;
